@@ -1,0 +1,55 @@
+LABORATORY WORK 2 — BUILDING A CONSOLE CALCULATOR
+==================================================
+
+Repository: https://github.com/oojoseph67/basics-backend-lab02-calculator
+Initial code commit: dc5f8d9
+
+WHAT WAS BUILT
+--------------
+`src/main/kotlin/Calculator.kt` implements:
+- arithmetic functions add, subtract, multiply, divide (with division-by-zero check)
+- `parseNumber` null-safety helper used for all numeric input
+- an interactive console loop asking for first number, operator and second number
+- clean exit on `quit` and graceful handling of invalid input / unknown operators
+
+HOW TO RUN
+----------
+    ./gradlew -q run --console=plain
+Enter values at each prompt; type `quit` at any number prompt to exit.
+
+Because the program is interactive, the screenshots use piped input
+(`printf '5\n+\n3\n...' | ./gradlew -q run --console=plain`) so a complete
+session is visible in one capture. Interactive use works identically in the
+IntelliJ terminal (standardInput = System.in is configured for `run`).
+
+VERIFIED CASES
+--------------
+    5 + 3   -> Result: 8.0
+    10 - 4  -> Result: 6.0
+    7 * 2   -> Result: 14.0
+    15 / 3  -> Result: 5.0
+    5 / 0   -> Error: Cannot divide by zero
+    abc     -> Invalid number. Try again.
+    quit    -> Goodbye!
+
+SCREENSHOTS (IntelliJ window only)
+----------------------------------
+- screenshots/01-basic-operations.png — Calculator.kt open; terminal session
+  with +, -, * and / operations (8.0, 6.0, 14.0, 5.0).
+- screenshots/02-error-handling.png  — invalid input `abc` and division by zero
+  handled without crashing.
+
+DELIVERABLES CHECKLIST
+----------------------
+[x] Calculator.kt with arithmetic operations and parseNumber helper
+[x] Input validation and divide-by-zero handling
+[x] Interactive loop with quit support
+[x] Screenshots of basic operations and error handling (IntelliJ window only)
+[x] README.md and notes.txt
+[x] Public GitHub repository pushed
+
+DEVIATIONS / NOTES
+------------------
+- No deviations from the handout implementation.
+- Screenshots show piped sessions rather than live keyboard input for a
+  deterministic, single-capture demonstration of all cases.
